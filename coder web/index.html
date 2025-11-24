@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGoat | Professional Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-red: #ff0036;
+            --dark-red: #cc002b;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --text-light: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 0, 54, 0.3);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Goat Head Image */
+        .goat-head-img {
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 10px;
+            vertical-align: middle;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .goat-head-img.small {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .goat-head-img.medium {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .goat-head-img.large {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .goat-head-img.xlarge {
+            width: 180px;
+            height: 180px;
+        }
+        
+        .goat-head-img.xxlarge {
+            width: 350px;
+            height: 350px;
+            opacity: 0.05;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+        
+        .goat-head-img.spin {
+            animation: goatSpin 5s infinite linear;
+        }
+        
+        @keyframes goatSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 0, 54, 0.2);
+            border-bottom: 2px solid var(--primary-red);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary-red);
+        }
+        
+        .logo .goat-head-img {
+            margin: 0 15px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-red);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a0a"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23ff0036" stroke-width="1"/></svg>');
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero h1 span {
+            color: var(--primary-red);
+            position: relative;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-red);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-red);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--dark-gray);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--primary-red);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 400px;
+            background: linear-gradient(45deg, var(--black), var(--primary-red));
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid var(--primary-red);
+            border-radius: 15px;
+            z-index: -1;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .goat-quote {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-left: 4px solid var(--primary-red);
+            margin: 20px 0;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .goat-quote::before {
+            content: '"';
+            font-size: 60px;
+            color: var(--primary-red);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background-color: var(--dark-gray);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary-red);
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 54, 0.2);
+        }
+        
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-red);
+        }
+        
+        .skill-category h3 i {
+            font-size: 24px;
+        }
+        
+        .skill-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-list li i {
+            color: var(--primary-red);
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        /* Projects Section */
+        .projects {
+            background-color: var(--dark-gray);
+        }
+        
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: var(--black);
+            color: var(--text-light);
+            border: 1px solid var(--primary-red);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-red);
+            color: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--black);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 54, 0.2);
+        }
+        
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, var(--black) 100%);
+            opacity: 0.7;
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .project-tag {
+            background-color: var(--primary-red);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-item i {
+            font-size: 20px;
+            margin-right: 15px;
+            color: var(--primary-red);
+            width: 30px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--dark-gray);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            background-color: var(--dark-gray);
+            color: white;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 2px rgba(255, 0, 54, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--dark-gray);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid var(--primary-red);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--primary-red);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+        
+        .modal-title {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-message {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 2px solid var(--primary-red);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--black);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                border-top: 2px solid var(--primary-red);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img medium">
+                Code<span>Goat</span>
+                <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img medium">
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                    <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
+                    <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img xxlarge">
+        <div class="container hero-content">
+            <h1>I'm the <span>G.O.A.T.</span> Coder</h1>
+            <p>Full-Stack Developer <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img small"> MQL Expert <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img small"> App Architect</p>
+            <p>Creating digital solutions that stand out from the herd with precision, power, and persistence.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn"><i class="fas fa-eye"></i> View My Work</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img xlarge">
+                    <h3>The Code Goat</h3>
+                </div>
+                <div class="about-text">
+                    <h3><i class="fas fa-user-tie"></i> I'm Not Just Good, I'm The G.O.A.T.</h3>
+                    <p>With over 7 years of experience climbing the steepest coding mountains, I've developed a reputation for tackling the toughest development challenges and delivering exceptional results.</p>
+                    
+                    <div class="goat-quote">
+                        "In the world of coding, be the goat - relentless, sure-footed, and always reaching new heights."
+                    </div>
+                    
+                    <p>My journey began with simple HTML pages and has evolved into complex full-stack applications, mobile solutions, and sophisticated MQL trading systems. I don't just write code - I engineer digital experiences that make an impact.</p>
+                    <p>When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or mentoring aspiring developers to help them find their footing in the tech landscape.</p>
+                    <a href="#contact" class="btn" style="margin-top: 20px;"><i class="fas fa-handshake"></i> Hire The Goat</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Web Development</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> HTML5, CSS3, JavaScript (ES6+)</li>
+                        <li><i class="fas fa-check"></i> React, Angular, Vue.js</li>
+                        <li><i class="fas fa-check"></i> Node.js, Express, MongoDB</li>
+                        <li><i class="fas fa-check"></i> PHP, Laravel, MySQL</li>
+                        <li><i class="fas fa-check"></i> RESTful APIs, GraphQL</li>
+                        <li><i class="fas fa-check"></i> Responsive Web Design</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-mobile-alt"></i> App Development</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> iOS Development (Swift)</li>
+                        <li><i class="fas fa-check"></i> Android Development (Kotlin)</li>
+                        <li><i class="fas fa-check"></i> React Native</li>
+                        <li><i class="fas fa-check"></i> Flutter</li>
+                        <li><i class="fas fa-check"></i> Cross-Platform Solutions</li>
+                        <li><i class="fas fa-check"></i> App Store Deployment</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-chart-line"></i> MQL Programming</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> MQL4 & MQL5 Expert Advisors</li>
+                        <li><i class="fas fa-check"></i> Custom Indicators & Scripts</li>
+                        <li><i class="fas fa-check"></i> Trading Algorithms</li>
+                        <li><i class="fas fa-check"></i> Backtesting & Optimization</li>
+                        <li><i class="fas fa-check"></i> Risk Management Systems</li>
+                        <li><i class="fas fa-check"></i> Financial Data Analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-layer-group"></i> All</button>
+                <button class="filter-btn" data-filter="web"><i class="fas fa-globe"></i> Web Development</button>
+                <button class="filter-btn" data-filter="app"><i class="fas fa-mobile-alt"></i> App Development</button>
+                <button class="filter-btn" data-filter="mql"><i class="fas fa-chart-line"></i> MQL Projects</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-category="web">
+                    <div class="project-img" style="background:linear-gradient(45deg, var(--black), var(--primary-red));">
+                        <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img large">
+                    </div>
+                    <div class="project-info">
+                        <h3><img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img small"> GoatCommerce</h3>
+                        <p>A high-performance e-commerce platform with a striking red and black UI, built for maximum conversion rates.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">MongoDB</span>
+                            <span class="project-tag">Stripe</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn"><i class="fas fa-external-link-alt"></i> View Details</a>
+                            <button class="btn btn-whatsapp contact-project" data-project="GoatCommerce"><i class="fab fa-whatsapp"></i> Inquire</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="app">
+                    <div class="project-img" style="background:linear-gradient(45deg, var(--primary-red), var(--black));">
+                        <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img large">
+                    </div>
+                    <div class="project-info">
+                        <h3><img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img small"> GoatFit App</h3>
+                        <p>Cross-platform fitness application with personalized workout plans and nutrition tracking.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React Native</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">HealthKit</span>
+                            <span class="project-tag">Google Fit</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn"><i class="fas fa-external-link-alt"></i> View Details</a>
+                            <button class="btn btn-whatsapp contact-project" data-project="GoatFit App"><i class="fab fa-whatsapp"></i> Inquire</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="mql">
+                    <div class="project-img" style="background:linear-gradient(45deg, var(--black), #cc002b);">
+                        <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img large">
+                    </div>
+                    <div class="project-info">
+                        <h3><img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img small"> Mountain Goat EA</h3>
+                        <p>Advanced Expert Advisor that climbs market trends like a mountain goat, with adaptive risk management.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">MQL5</span>
+                            <span class="project-tag">Forex</span>
+                            <span class="project-tag">Algorithmic Trading</span>
+                            <span class="project-tag">Risk Management</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn"><i class="fas fa-external-link-alt"></i> View Details</a>
+                            <button class="btn btn-whatsapp contact-project" data-project="Mountain Goat EA"><i class="fab fa-whatsapp"></i> Inquire</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3><i class="fas fa-paper-plane"></i> Ready to Take Your Project to New Heights?</h3>
+                    <p>I'm currently available for freelance work and full-time positions. If you have a project that needs the G.O.A.T. treatment, let's talk!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>code.goat@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>081 404 0612</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mountain View, CA</span>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-share-alt"></i> Follow The Goat</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Your Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Enter subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment"></i> Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="Enter your message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/27814040612?text=Hi%20CodeGoat!%20I'm%20interested%20in%20your%20services." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Project Inquiry Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fab fa-whatsapp"></i> Contact via WhatsApp</h2>
+            <p class="modal-message">You're about to contact me regarding: <strong id="projectName"></strong></p>
+            <p class="modal-message">Click the button below to open WhatsApp and send me a message about this project.</p>
+            <a id="whatsappLink" class="btn btn-whatsapp" style="width: 100%; text-align: center; margin-top: 20px;" target="_blank">
+                <i class="fab fa-whatsapp"></i> Open WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="https://i.pinimg.com/736x/ac/58/e1/ac58e1b6d0be82d9d3ce652fb681f3d3.jpg" class="goat-head-img medium spin">
+            <p><i class="far fa-copyright"></i> 2023 CodeGoat. All Rights Reserved.</p>
+            <p><i class="fas fa-phone"></i> 081 404 0612 | <i class="fas fa-envelope"></i> www.selfmadegoat.com</p>
+            <p>Be the G.O.A.T. in everything you code!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Project Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu after clicking a link
+                if (window.innerWidth <= 768) {
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+        
+        // WhatsApp Project Inquiry
+        const projectButtons = document.querySelectorAll('.contact-project');
+        const projectModal = document.getElementById('projectModal');
+        const projectName = document.getElementById('projectName');
+        const whatsappLink = document.getElementById('whatsappLink');
+        const closeModal = document.querySelector('.close-modal');
+        
+        projectButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const project = this.getAttribute('data-project');
+                projectName.textContent = project;
+                
+                // Create WhatsApp message
+                const message = `Hi CodeGoat! I'm interested in your ${project} project. Can you provide more details?`;
+                const encodedMessage = encodeURIComponent(message);
+                whatsappLink.href = `https://wa.me/27814040612?text=${encodedMessage}`;
+                
+                // Show modal
+                projectModal.style.display = 'flex';
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            projectModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === projectModal) {
+                projectModal.style.display = 'none';
+            }
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create WhatsApp message
+            const whatsappMessage = `Hi CodeGoat! My name is ${name}. ${message} (Email: ${email})`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/27814040612?text=${encodedMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+            
+            // Show success message
+            alert('Thank you! Opening WhatsApp to send your message.');
+        });
+        
+        // Add goat animation to page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
